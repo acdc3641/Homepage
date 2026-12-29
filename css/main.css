@@ -5824,3 +5824,98 @@ html.no-csstransitions .hero-content {
     top: -11vh;
   }
 }
+
+/* 환영 제목: 한 줄 전체를 같은 글꼴로 */
+.wel .wel-text h2 em {
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+/* 오시는 길: 주차 안내 글씨는 제목보다 작게 */
+.location-details .location-text {
+  font-size: 1.7rem;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+/* 휴대폰 화면 다듬기 */
+@media screen and (max-width: 600px) {
+  .s-hero--slider .hero-scroll {
+    display: none;
+  }
+
+  .s-hero--slider .hero-content__text {
+    top: -19vh;
+  }
+
+  .wel {
+    padding: 4.4rem 0;
+  }
+
+  .wel .wel-text h2 {
+    margin-bottom: 1.6rem;
+    font-size: 2.7rem;
+  }
+
+  .wel .wel-text p {
+    margin-bottom: 1rem;
+    font-size: 1.55rem;
+    line-height: 1.7;
+  }
+
+  .wel-link {
+    display: none;
+  }
+
+  .wel .wel-list {
+    row-gap: 2.6rem;
+    margin-top: 2.8rem;
+  }
+
+  .wel .wel-icon,
+  .wel-item:not(:first-child) .wel-icon {
+    width: 4.6rem;
+    height: 4.6rem;
+    margin-bottom: 0.9rem;
+    padding: 1.1rem;
+  }
+
+  .wel .wel-item h3 {
+    font-size: 1.8rem;
+  }
+
+  .wel .wel-item p {
+    margin-bottom: 0.4rem;
+    font-size: 1.4rem;
+  }
+
+  .wel-item:first-child p {
+    display: none;
+  }
+
+  .wel-item:first-child .wel-time {
+    font-size: 2.6rem;
+  }
+
+  .wel-item:not(:first-child) .wel-time {
+    font-size: 2.1rem;
+  }
+
+  .wel .wel-place {
+    margin-top: 2.6rem;
+    font-size: 1.5rem;
+  }
+
+  .yt .home-btn {
+    display: table;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  /* 맨 위로 버튼이 글씨를 덜 가리게 */
+  .ss-go-top a {
+    width: 42px;
+    height: 42px;
+    line-height: 42px;
+  }
+}
