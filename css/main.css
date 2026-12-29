@@ -3644,3 +3644,2183 @@ html.no-csstransitions .hero-content {
 }
 
 /*# sourceMappingURL=main.css.map */
+
+/* -------------------------------------------------------------------
+ * ## hero slider (첫 화면 사진 슬라이드)
+ * ------------------------------------------------------------------- */
+.s-hero--slider {
+  isolation: isolate;
+  background-color: #2b3a4d;
+  touch-action: pan-y;
+}
+
+.hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-slides::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.38));
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+}
+
+.hero-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 3rem;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.2rem 1rem;
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+.hero-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hero-controls button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+
+.hero-dots {
+  display: flex;
+}
+
+.hero-controls .hero-dot {
+  width: 26px;
+}
+
+.hero-dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.hero-dot.is-active::before {
+  background-color: #ffffff;
+  transform: scale(1.3);
+}
+
+.hero-pause span {
+  width: 12px;
+  height: 14px;
+  border: solid #ffffff;
+  border-width: 0 4px;
+}
+
+.hero-pause.is-paused span {
+  width: 0;
+  height: 0;
+  border-color: transparent transparent transparent #ffffff;
+  border-width: 8px 0 8px 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    transition: none;
+  }
+}
+
+/* 사람이 많은 사진은 살짝 어둡게 해서 글씨가 보이게 함 */
+.hero-slide:not(.hero-slide--1) {
+  filter: brightness(0.68);
+}
+
+.s-hero--slider .hero-content__buttons .btn:not(:hover):not(:focus) {
+  background-color: rgba(23, 52, 96, 0.72) !important;
+}
+
+/* 휴대폰: 아래쪽 SCROLL FOR MORE 글자와 겹치지 않게 */
+@media screen and (max-width: 600px) {
+  .hero-controls {
+    bottom: 9rem;
+  }
+}
+
+/* -------------------------------------------------------------------
+ * ## welcome (홈: 환영 글 + 예배 시간)
+ * ------------------------------------------------------------------- */
+.wel {
+  padding: 11rem 0;
+  background-color: #173460;
+  color: #dbe6f6;
+  font-family: "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+}
+
+.wel-in {
+  width: 88%;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.wel h2,
+.wel h3,
+.wel p,
+.wel ul {
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.wel svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wel-text {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.wel .wel-text h2 {
+  margin-bottom: 2.8rem;
+  font-family: "Noto Serif KR", serif;
+  font-size: 4.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.wel-text h2 em {
+  font-style: normal;
+  color: #ffffff;
+}
+
+/* text-wrap: balance = 줄 길이를 고르게 맞춤 */
+.wel .wel-text p {
+  margin-bottom: 1.8rem;
+  font-size: 1.9rem;
+  line-height: 1.9;
+  text-wrap: balance;
+}
+
+.wel-link {
+  display: inline-block;
+  margin-top: 1.6rem;
+  padding: 1.3rem 3rem;
+  border-radius: 999px;
+  background-color: #ffd27a;
+  color: #173460;
+  font-size: 1.7rem;
+  font-weight: 700;
+  transition: background-color 0.25s;
+}
+
+.wel-link:hover,
+.wel-link:focus {
+  background-color: #ffffff;
+  color: #173460;
+}
+
+.wel .wel-list {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr 1fr;
+  margin-top: 7rem;
+  list-style: none;
+}
+
+.wel-item {
+  padding: 0.6rem 1.6rem;
+  border-left: 1px solid #46618d;
+  text-align: center;
+}
+
+.wel-item:first-child {
+  border-left: 0;
+}
+
+.wel .wel-icon {
+  display: block;
+  width: 6.8rem;
+  height: 6.8rem;
+  margin: 0 auto 1.8rem;
+  padding: 1.7rem;
+  border-radius: 50%;
+  background-color: var(--tint);
+  color: #173460;
+}
+
+/* 색은 노랑(주일) + 하늘색(기도회) 두 가지만 사용 */
+.wel-item {
+  --tint: #b9d0f2;
+}
+
+.wel-item--sun {
+  --tint: #ffd27a;
+}
+
+.wel .wel-item h3 {
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.wel .wel-item p {
+  margin-bottom: 1.2rem;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: #b9d0f2;
+}
+
+.wel-times {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 2.4rem;
+}
+
+.wel-time {
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: var(--tint);
+}
+
+.wel-time small {
+  margin-right: 0.35em;
+  font-size: 0.5em;
+  font-weight: 500;
+}
+
+.wel .wel-place {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 5rem;
+  font-size: 1.8rem;
+  line-height: 1.6;
+  color: #ffffff;
+}
+
+.wel-place svg {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: #ffd27a;
+}
+
+.wel-place small {
+  font-size: 1.6rem;
+  color: #b9d0f2;
+}
+
+@media screen and (max-width: 900px) {
+  .wel {
+    padding: 7rem 0;
+  }
+
+  .wel .wel-text h2 {
+    font-size: 3.2rem;
+  }
+
+  .wel .wel-text p {
+    font-size: 1.7rem;
+  }
+
+  .wel-br {
+    display: none;
+  }
+
+  /* 주일 예배는 한 줄 전체, 기도회 3개는 그 아래 나란히 */
+  .wel .wel-list {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 4rem;
+    margin-top: 5rem;
+  }
+
+  .wel-item {
+    padding: 0 0.4rem;
+  }
+
+  .wel-item:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .wel-item:nth-child(2) {
+    border-left: 0;
+  }
+
+  .wel .wel-item:not(:first-child) h3 {
+    font-size: 1.7rem;
+  }
+
+  .wel .wel-item:not(:first-child) p {
+    font-size: 1.4rem;
+  }
+
+  .wel-item:not(:first-child) .wel-time {
+    font-size: 2.4rem;
+  }
+
+  .wel-item:not(:first-child) .wel-icon {
+    width: 5.6rem;
+    height: 5.6rem;
+    padding: 1.4rem;
+  }
+
+  .wel .wel-place {
+    margin-top: 4rem;
+    font-size: 1.6rem;
+  }
+
+  .wel-place small {
+    font-size: 1.4rem;
+  }
+}
+
+/* -------------------------------------------------------------------
+ * ## home: 유튜브 안내 + 부서 소개
+ * ------------------------------------------------------------------- */
+.yt,
+.dept {
+  padding: 10rem 0;
+  font-family: "Noto Sans KR", sans-serif;
+  color: #44546b;
+  word-break: keep-all;
+}
+
+.yt {
+  background-color: #ffffff;
+}
+
+.dept {
+  background-color: #eaf1fa;
+}
+
+.home-in {
+  width: 88%;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.home-in h2,
+.home-in h3,
+.home-in p,
+.home-in ul {
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.home-in ul {
+  list-style: none;
+}
+
+.home-in .dept-list li {
+  padding-left: 0;
+}
+
+.home-in h2 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 3.6rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #173460;
+}
+
+.home-in h3 {
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #173460;
+}
+
+.home-btn {
+  display: inline-block;
+  padding: 1.3rem 3rem;
+  border-radius: 999px;
+  background-color: #173460;
+  color: #ffffff;
+  font-size: 1.7rem;
+  font-weight: 600;
+  transition: background-color 0.25s;
+}
+
+.home-btn:hover,
+.home-btn:focus {
+  background-color: #2b5597;
+  color: #ffffff;
+}
+
+.yt-in {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 7rem;
+  align-items: center;
+}
+
+.yt-in .youtube-link img {
+  display: block;
+  margin: 0;
+}
+
+.home-in .yt-list {
+  margin: 2.6rem 0 3.2rem;
+}
+
+.yt-list li {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  padding: 1.6rem 0;
+}
+
+.yt-list svg {
+  flex: none;
+  box-sizing: border-box;
+  width: 5.6rem;
+  height: 5.6rem;
+  padding: 1.4rem;
+  border-radius: 50%;
+  background-color: #d6e4f8;
+  color: #173460;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 라이브만 노란색으로 강조 */
+.yt-list li:first-child svg {
+  background-color: #ffd27a;
+}
+
+.home-in .yt-list p {
+  font-size: 1.7rem;
+  line-height: 1.6;
+}
+
+.dept-head {
+  display: grid;
+  grid-template-columns: 1fr 2.4fr;
+  gap: 4rem;
+}
+
+.home-in .dept-head p {
+  font-size: 1.8rem;
+  line-height: 1.85;
+}
+
+.home-in .dept-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.4rem;
+  margin-top: 5rem;
+}
+
+.dept-list a {
+  display: block;
+  color: inherit;
+}
+
+.dept-list img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0 0 1.6rem;
+  border-radius: 12px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.dept-list a:hover img,
+.dept-list a:focus img {
+  transform: translateY(-6px);
+}
+
+.home-in .dept-list p {
+  font-size: 1.6rem;
+  line-height: 1.6;
+}
+
+.dept-more {
+  margin-top: 4.5rem;
+  text-align: center;
+}
+
+@media screen and (max-width: 900px) {
+  .yt,
+  .dept {
+    padding: 7rem 0;
+  }
+
+  .home-in h2 {
+    font-size: 3.2rem;
+  }
+
+  .yt-in,
+  .dept-head {
+    grid-template-columns: 1fr;
+    gap: 3.6rem;
+  }
+
+  .dept-head {
+    gap: 2rem;
+  }
+
+  .home-in .dept-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 1.6rem;
+    margin-top: 4rem;
+  }
+
+  .home-in .yt-list p,
+  .home-in .dept-head p {
+    font-size: 1.7rem;
+  }
+
+  .home-in .dept-list h3 {
+    font-size: 1.9rem;
+  }
+
+  .home-in .dept-list p {
+    font-size: 1.5rem;
+  }
+}
+
+/* -------------------------------------------------------------------
+ * ## home: 주요 일정 (포스터 목록 + 크게 보기)
+ * ------------------------------------------------------------------- */
+.s-events {
+  padding: 10rem 0;
+  font-family: "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+}
+
+.evs-head {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  margin-bottom: 3.2rem;
+}
+
+.evs-all {
+  margin-left: auto;
+  color: #173460;
+  font-size: 1.7rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.evs-nav {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.evs-nav .arrow {
+  position: static;
+  transform: none;
+  width: 4.6rem;
+  height: 4.6rem;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #d6e4f8 !important;
+  color: #173460;
+  font-size: 1.8rem;
+  line-height: 4.6rem;
+  text-align: center;
+  filter: none;
+}
+
+.evs-nav .arrow:hover {
+  background: #173460 !important;
+  color: #ffffff;
+}
+
+.s-events .carousel {
+  max-width: none;
+}
+
+.s-events .track {
+  gap: 2.4rem;
+  padding: 0;
+}
+
+.s-events .card {
+  flex: 0 0 calc((100% - 3 * 2.4rem) / 4);
+  margin: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  scroll-snap-align: start;
+}
+
+.s-events .card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* 포스터(A4) 비율 그대로: 잘리지 않음 */
+.s-events .card img {
+  aspect-ratio: 1123 / 1587;
+  margin: 0;
+  border-radius: 12px;
+  cursor: zoom-in;
+  transition: filter 0.25s;
+}
+
+.s-events .card:hover img {
+  filter: brightness(0.88);
+}
+
+.s-events .card .caption,
+.s-events .card:hover .caption {
+  padding: 1.6rem 0 0;
+  background: none;
+  color: #173460;
+  text-align: left;
+}
+
+.s-events .cap-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.s-events .card .cap-meta,
+.s-events .card:hover .cap-meta {
+  margin-top: 0.4rem;
+  color: #56657b;
+  font-size: 1.6rem;
+  line-height: 1.5;
+}
+
+.s-events .card-link:focus-visible {
+  outline-offset: -3px;
+}
+
+@media screen and (max-width: 1023px) {
+  .s-events .card {
+    flex-basis: calc((100% - 2 * 2.4rem) / 3);
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .s-events {
+    padding: 7rem 0;
+  }
+
+  .evs-head {
+    justify-content: space-between;
+  }
+
+  .evs-all {
+    font-size: 1.5rem;
+  }
+
+  .evs-nav {
+    display: none;
+  }
+
+  /* 휴대폰: 다음 포스터가 살짝 보여서 밀어볼 수 있음을 알림 */
+  .s-events .track {
+    gap: 1.6rem;
+    margin-right: -6vw;
+    padding-right: 6vw;
+  }
+
+  .s-events .card {
+    flex-basis: 68%;
+  }
+}
+
+.poster-view {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.poster-view[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-view::backdrop {
+  background: rgba(10, 20, 38, 0.88);
+}
+
+.poster-view img {
+  max-width: 92vw;
+  max-height: calc(100vh - 9rem);
+  max-height: calc(100dvh - 9rem);
+  margin: 0;
+  border-radius: 6px;
+}
+
+.poster-view p {
+  margin: 1.4rem 0 0;
+  color: #ffffff;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 1.8rem;
+  line-height: 1.5;
+}
+
+.poster-view button {
+  position: absolute;
+  width: 5.2rem;
+  height: 5.2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(23, 52, 96, 0.85);
+  color: #ffffff;
+  font-size: 2.2rem;
+  line-height: 5.2rem;
+  letter-spacing: 0;
+  text-align: center;
+  cursor: pointer;
+}
+
+.poster-view button:hover,
+.poster-view button:focus-visible {
+  background: #ffd27a;
+  color: #173460;
+}
+
+.poster-view .pv-prev,
+.poster-view .pv-next {
+  top: calc(50% - 2.6rem);
+}
+
+.poster-view .pv-prev {
+  left: 2vw;
+}
+
+.poster-view .pv-next {
+  right: 2vw;
+}
+
+.poster-view .pv-close {
+  top: 1.6rem;
+  right: 2vw;
+  font-size: 3.2rem;
+}
+
+.poster-view img {
+  transition: opacity 0.2s;
+}
+
+.poster-view img.is-loading {
+  opacity: 0.25;
+}
+
+/* 손으로 미는 기기(휴대폰, 태블릿)에서는 화살표 숨김 */
+@media (hover: none) and (pointer: coarse) {
+  .evs-nav,
+  .poster-view .pv-prev,
+  .poster-view .pv-next {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------------
+ * ## 하단 (모든 페이지 공통)
+ * ------------------------------------------------------------------- */
+.s-footer .foot-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.6rem 3.6rem;
+  margin-bottom: 2.8rem;
+}
+
+.foot-logo img {
+  display: block;
+  width: 20rem;
+  height: auto;
+  margin: 0 0 0 -1.27rem; /* 로고 파일의 왼쪽 빈 공간만큼 당김 */
+}
+
+.s-footer .foot-menu {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-footer .foot-menu li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.foot-menu li + li::before {
+  content: "";
+  width: 1px;
+  height: 1.3rem;
+  margin: 0 1.6rem;
+  background-color: #7f97bd;
+}
+
+.s-footer .foot-menu a {
+  padding: 0.6rem 0;
+  color: #ffffff;
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.s-footer .foot-menu a:hover,
+.s-footer .foot-menu a:focus,
+.s-footer .foot-addr a:hover,
+.s-footer .foot-addr a:focus {
+  color: #ffd27a;
+}
+
+.s-footer .foot-text {
+  margin: 0;
+  color: #b9c9e2;
+  font-size: 1.7rem;
+  line-height: 1.85;
+  word-break: keep-all;
+}
+
+.s-footer .foot-addr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2.8rem;
+  margin: 2.6rem 0 0;
+  padding-top: 2.4rem;
+  border-top: 1px solid #46618d;
+  color: #ffffff;
+  font-size: 1.7rem;
+  font-style: normal;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.s-footer .foot-addr a {
+  color: #ffffff;
+}
+
+@media screen and (max-width: 900px) {
+  .foot-br {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .foot-menu li + li::before {
+    margin: 0 1.1rem;
+  }
+
+  .s-footer .foot-menu a,
+  .s-footer .foot-text,
+  .s-footer .foot-addr {
+    font-size: 1.6rem;
+  }
+}
+
+/* -------------------------------------------------------------------
+ * ## 첫 화면: 표어 아래 말씀
+ * ------------------------------------------------------------------- */
+.s-hero .hero-verse {
+  margin: 2.4rem 0 0 0.6rem;
+  color: #ffffff;
+  font-family: "Noto Serif KR", serif;
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0;
+  word-break: keep-all;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.55);
+}
+
+.hero-verse span {
+  font-size: 0.8em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 1700px) {
+  .s-hero .hero-verse {
+    margin-left: 4.6rem;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .hero-content h1 {
+    margin-bottom: 0;
+  }
+
+  .s-hero .hero-verse {
+    margin-left: 0.6rem;
+    font-size: 2.3rem;
+    text-wrap: balance;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .s-hero .hero-verse {
+    margin: 2rem 0 0;
+    font-size: 1.9rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+
+/* 첫 화면 사진 넘기기 버튼: 작게 */
+.hero-controls {
+  gap: 0;
+  padding: 0 0.6rem;
+}
+
+.hero-controls button {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+
+.hero-controls .hero-dot {
+  width: 18px;
+}
+
+.hero-dot::before {
+  width: 7px;
+  height: 7px;
+}
+
+.hero-pause span {
+  width: 9px;
+  height: 10px;
+  border-width: 0 3px;
+}
+
+.hero-pause.is-paused span {
+  border-width: 5px 0 5px 9px;
+}
+
+@media screen and (max-width: 600px) {
+  .evs-head {
+    gap: 1.2rem;
+  }
+}
+
+/* 첫 화면 표어, 말씀 크기 */
+.s-hero--slider .hero-content h1 {
+  font-size: 5.6rem;
+}
+
+.s-hero--slider .hero-verse {
+  margin-top: 1.8rem;
+  font-size: 2.1rem;
+}
+
+@media screen and (max-width: 800px) {
+  .s-hero--slider .hero-content h1 {
+    font-size: 4.6rem;
+  }
+
+  .s-hero--slider .hero-verse {
+    font-size: 1.9rem;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .s-hero--slider .hero-content h1 {
+    font-size: 3.6rem;
+  }
+
+  .s-hero--slider .hero-verse {
+    margin-top: 1.4rem;
+    font-size: 1.7rem;
+  }
+}
+
+/* 하단 칸 위아래 높이 줄이기 */
+.s-footer {
+  padding-top: 4.4rem;
+  padding-bottom: 3.2rem;
+}
+
+.s-footer .foot-head {
+  margin-bottom: 1.6rem;
+}
+
+.s-footer .foot-text {
+  line-height: 1.7;
+}
+
+.s-footer .foot-addr {
+  margin-top: 1.8rem;
+  padding-top: 1.6rem;
+}
+
+.s-footer .ss-copyright {
+  margin-top: 1.6rem;
+}
+
+/* 하단 주소, 전화, 이메일 글씨 크기 */
+.s-footer .foot-addr {
+  font-size: 1.5rem;
+}
+
+@media screen and (max-width: 480px) {
+  .s-footer .foot-addr {
+    font-size: 1.4rem;
+  }
+}
+
+/* 교회 연혁: 동그란 사진 누르면 크게 보기 */
+#history {
+  position: relative;
+  max-width: 900px; /* 사진 폭과 같게: 누르는 자리가 맞도록 */
+  margin: 0 auto;
+}
+
+#history > img {
+  display: block;
+  margin: 0;
+}
+
+.history-photo {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: zoom-in;
+  transition: box-shadow 0.2s;
+}
+
+.history-photo:hover,
+.history-photo:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 4px #ffd27a;
+}
+
+/* 누를 수 있다는 표시 (돋보기) */
+.history-photo::after {
+  content: "";
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  width: 22%;
+  min-width: 20px;
+  max-width: 40px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #173460
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.500' cy='10.500' r='6'/%3E%3Cpath d='M15 15l5 5M10.500 8v5M8 10.500h5'/%3E%3C/svg%3E")
+    center / 62% no-repeat;
+}
+
+/* -------------------------------------------------------------------
+ * ## 교회 연혁: 연대별 자세한 연혁
+ * ------------------------------------------------------------------- */
+.hist {
+  width: 100%;
+  max-width: 900px;
+  margin: 7rem auto 0;
+  font-family: "Noto Sans KR", sans-serif;
+  color: #44546b;
+  text-align: left;
+  word-break: keep-all;
+}
+
+.hist h2,
+.hist h3,
+.hist p,
+.hist ul,
+.hist li {
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hist ul {
+  list-style: none;
+}
+
+.hist h2 {
+  color: #173460;
+  font-family: "Montserrat", sans-serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.hist .hist-lead {
+  margin: 0.8rem 0 2.8rem;
+  font-size: 1.7rem;
+  line-height: 1.6;
+}
+
+.hist details {
+  border-top: 1px solid #c9d6e8;
+}
+
+.hist details:last-child {
+  border-bottom: 1px solid #c9d6e8;
+}
+
+.hist summary {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 0.4rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.hist summary::-webkit-details-marker {
+  display: none;
+}
+
+.hist summary strong {
+  flex: none;
+  width: 13rem;
+  color: #173460;
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.hist summary span {
+  font-size: 1.7rem;
+  line-height: 1.5;
+}
+
+/* 열고 닫기 화살표 */
+.hist summary::after {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: -0.5rem 0.6rem 0 auto;
+  border: solid #173460;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.hist details[open] summary::after {
+  margin-top: 0.5rem;
+  transform: rotate(225deg);
+}
+
+.hist summary:hover strong {
+  color: #2b5597;
+}
+
+.hist-year {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 0 2rem;
+  padding: 0.4rem 0.4rem 2.4rem;
+}
+
+.hist .hist-year h3 {
+  color: #2b5597;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.hist .hist-year li {
+  display: grid;
+  grid-template-columns: 9.6rem 1fr;
+  gap: 1.2rem;
+  padding: 0 0 1.4rem;
+}
+
+.hist .hist-year li:last-child {
+  padding-bottom: 0;
+}
+
+.hist-date {
+  color: #5a6b84;
+  font-size: 1.6rem;
+  line-height: 2rem;
+  padding-top: 0.6rem;
+}
+
+.hist .hist-year p {
+  font-size: 1.8rem;
+  line-height: 1.7;
+}
+
+.hist .is-key p {
+  color: #173460;
+  font-weight: 700;
+}
+
+.hist small {
+  display: block;
+  color: #5a6b84;
+  font-size: 1.6rem;
+  line-height: 1.7;
+}
+
+@media screen and (max-width: 600px) {
+  .hist {
+    margin-top: 5rem;
+  }
+
+  .hist h2 {
+    font-size: 2.8rem;
+  }
+
+  .hist summary {
+    flex-wrap: wrap;
+    position: relative;
+    gap: 0.2rem;
+    padding: 1.6rem 4rem 1.6rem 0;
+  }
+
+  .hist summary strong,
+  .hist summary span {
+    width: 100%;
+  }
+
+  .hist summary::after {
+    position: absolute;
+    top: 50%;
+    right: 0.6rem;
+  }
+
+  .hist-year {
+    grid-template-columns: 1fr;
+    padding: 0.4rem 0 2.4rem;
+  }
+
+  .hist .hist-year li {
+    grid-template-columns: 8.4rem 1fr;
+    gap: 0.8rem;
+  }
+
+  .hist .hist-year p {
+    font-size: 1.7rem;
+  }
+}
+
+/* 주요 연혁 제목 (자세한 연혁과 같은 모양, 왼쪽) */
+.leaders-content .history-title {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  color: #173460;
+  font-family: "Montserrat", sans-serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+
+.leaders-content .hist {
+  margin-top: 0;
+}
+
+/* 왼쪽 메뉴: 교회 연혁 아래 작은 메뉴 */
+.leaders-header ul .side-sub {
+  margin: -0.4rem 0 1.2rem 1.6rem;
+  padding-left: 0.6rem;
+  border-left: 2px solid #d6e4f8;
+}
+
+.leaders-header ul .side-sub li {
+  margin: 0;
+}
+
+.leaders-header ul .side-sub a {
+  margin: 0;
+  padding: 0.4rem 1rem;
+  font-size: 1.6rem;
+  line-height: 1.7;
+}
+
+.leaders-header ul .side-sub a[aria-current] {
+  color: #173460;
+  font-weight: 700;
+}
+
+/* 휴대폰, 태블릿: 왼쪽 메뉴가 없어서 본문 위에 표시 */
+.hist-tabs {
+  display: none;
+}
+
+@media screen and (max-width: 1024px) {
+  .hist-tabs {
+    display: flex;
+    gap: 0.8rem;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hist-tabs a {
+    padding: 0.8rem 1.8rem;
+    border-radius: 999px;
+    background-color: #e3ecf8;
+    color: #173460;
+    font-family: "Noto Sans KR", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .hist-tabs a[aria-current] {
+    background-color: #173460;
+    color: #ffffff;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .leaders-content .history-title {
+    font-size: 2.8rem;
+  }
+}
+
+/* 섬기는 이: 제목 폭을 사진 줄에 맞춤 */
+.leaders-content .page-title {
+  max-width: none;
+  margin-bottom: 1rem;
+}
+
+/* 장로: 사진 아래에 이름 */
+.elder-row {
+  grid-template-columns: repeat(4, minmax(0, 200px));
+  gap: 3rem;
+}
+
+.elder-row .leader-card {
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.elder-row .leader-img {
+  width: 100%;
+  margin: 0;
+}
+
+.elder-row .leader-title {
+  margin: 0;
+  text-align: center;
+}
+
+.elder-row .leader-title strong {
+  margin: 0 0 0.2rem;
+  font-size: 2.1rem;
+}
+
+@media screen and (max-width: 768px) {
+  .elder-row {
+    grid-template-columns: repeat(2, minmax(0, 200px));
+    gap: 2.4rem;
+  }
+}
+
+/* 오시는 길: 지도, 연락처, 자차 안내 */
+.church-map {
+  min-height: 320px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #e3ecf8;
+}
+
+.church-map .root_daum_roughmap {
+  width: 100% !important;
+}
+
+.church-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 4rem;
+  margin: 0;
+  font-size: 1.8rem;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.church-contact div {
+  display: flex;
+  gap: 1.4rem;
+}
+
+.church-contact dt {
+  flex: none;
+  margin: 0;
+  color: #173460;
+  font-weight: 700;
+}
+
+.church-contact dd {
+  margin: 0;
+}
+
+.church-contact a {
+  color: inherit;
+}
+
+.car-guide {
+  margin: 1rem 0 1.6rem;
+  padding: 2.4rem 2.8rem;
+  border-radius: 12px;
+  background-color: #fff1cf;
+  color: #3d3420;
+  font-size: 1.8rem;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.car-guide strong {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: #173460;
+  font-size: 2.1rem;
+  line-height: 1.5;
+}
+
+.car-guide p {
+  margin: 0;
+}
+
+.car-guide b {
+  color: #173460;
+}
+
+.map-fallback {
+  display: block;
+  color: #173460;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 320px;
+  text-align: center;
+  text-decoration: underline;
+}
+
+/* 오시는 길: 표지판 따라오는 순서 */
+.car-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.4rem;
+  margin: 2rem 0 2.4rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  word-break: keep-all;
+}
+
+.car-steps li {
+  margin: 0;
+  padding: 0;
+  counter-increment: step;
+}
+
+.car-steps a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.car-steps img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 1.4rem;
+  border-radius: 12px;
+}
+
+.car-steps strong {
+  display: block;
+  color: #173460;
+  font-size: 2rem;
+  line-height: 1.5;
+}
+
+.car-steps strong::before {
+  content: counter(step) ". ";
+}
+
+.car-steps p {
+  margin: 0.4rem 0 0;
+  font-size: 1.7rem;
+  line-height: 1.7;
+}
+
+@media screen and (max-width: 768px) {
+  .car-steps {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+/* 자차 안내: 차분한 색, 작은 사진 */
+.car-guide {
+  margin: 0.8rem 0 0;
+  padding: 1.8rem 2.2rem;
+  background-color: #eef3fa;
+  color: #44546b;
+  font-size: 1.7rem;
+}
+
+.car-guide strong {
+  margin-bottom: 0.2rem;
+  font-size: 1.9rem;
+}
+
+.car-steps {
+  max-width: 760px;
+  gap: 2rem;
+  margin: 1.8rem 0;
+}
+
+.car-steps img {
+  margin-bottom: 1rem;
+}
+
+.car-steps strong {
+  font-size: 1.8rem;
+}
+
+.car-steps p {
+  margin-top: 0.2rem;
+  font-size: 1.6rem;
+  line-height: 1.6;
+}
+
+@media screen and (max-width: 768px) {
+  .car-guide {
+    padding: 1.6rem 1.8rem;
+    font-size: 1.6rem;
+    line-height: 1.6;
+  }
+
+  .car-guide strong {
+    font-size: 1.8rem;
+  }
+
+  .car-steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+
+  .car-steps strong {
+    font-size: 1.6rem;
+  }
+
+  .car-steps p {
+    font-size: 1.5rem;
+  }
+}
+
+/* 부서 갤러리 */
+.gallery-more {
+  align-self: center;
+  color: #173460;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.gallery-more:hover,
+.gallery-more:focus {
+  color: #2b5597;
+}
+
+.poster-view p:empty {
+  display: none;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6rem;
+}
+
+.photo-grid .gallery-item {
+  cursor: zoom-in;
+}
+
+.photo-grid .gallery-item img {
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  object-fit: cover;
+}
+
+@media screen and (max-width: 1200px) {
+  .photo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .photo-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+}
+
+/* 부서 소개: 사진과 글씨 크기 줄이기 */
+.department-hero img {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.divider-text-box span {
+  font-size: 22px;
+}
+
+.department-intro-box {
+  padding: 34px 40px;
+  margin-bottom: 0;
+  word-break: keep-all;
+}
+
+.department-description {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.department-features {
+  gap: 4px;
+  margin-bottom: 0;
+}
+
+.feature-title {
+  margin-top: 22px;
+  margin-bottom: 6px;
+  padding: 5px 16px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.feature-text,
+.feature-list,
+.feature-list li {
+  font-size: 16px;
+}
+
+.department-sns {
+  margin-top: 20px;
+}
+
+.department-sns img {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+
+.staff-table th,
+.staff-table td {
+  padding: 11px;
+}
+
+.staff-table th {
+  width: 200px;
+}
+
+@media screen and (max-width: 768px) {
+  .divider-text-box span {
+    font-size: 20px;
+  }
+
+  .department-intro-box {
+    padding: 22px 20px;
+  }
+
+  .department-description,
+  .feature-title,
+  .feature-text,
+  .feature-list,
+  .feature-list li {
+    font-size: 16px;
+  }
+
+  .feature-title {
+    font-size: 15px;
+  }
+
+  .feature-row {
+    gap: 0;
+  }
+
+  .staff-table th {
+    width: 100px;
+  }
+
+  .department-gallery {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .department-gallery img {
+    aspect-ratio: 1;
+    margin: 0;
+  }
+}
+
+/* 부서 소개: 맨 위 제목 + 가로선, 사진은 가로로 꽉 차게 */
+.dept-title {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed #ccc;
+  color: #333;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  word-break: keep-all;
+}
+
+.department-hero img {
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media screen and (max-width: 768px) {
+  .dept-title {
+    font-size: 22px;
+  }
+
+  .department-hero img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* 첫 화면 사진을 밝게: 덮개를 걷고, 글씨 그림자로 읽히게 함 */
+.s-hero--slider::before {
+  display: none;
+}
+
+.s-hero--slider .hero-slides::after {
+  background: rgba(255, 255, 255, 0.14); /* 은은한 흰빛 */
+}
+
+.s-hero--slider .hero-slide:not(.hero-slide--1) {
+  filter: brightness(0.92);
+}
+
+.s-hero--slider .hero-content h1 {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 0, 0, 0.5);
+}
+
+.s-hero--slider .hero-verse {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65), 0 0 14px rgba(0, 0, 0, 0.6);
+}
+
+/* 홈 갤러리: 단체사진은 두 칸 넓이 */
+.series-item--wide {
+  grid-column: span 2;
+}
+
+.series-item--wide .gallery-item {
+  display: block;
+  height: 100%;
+}
+
+.series-item--wide img {
+  height: 100%;
+  aspect-ratio: auto;
+  object-position: center 82%;
+}
+
+@media screen and (min-width: 601px) {
+  .series-item--wide {
+    position: relative;
+  }
+
+  .series-item--wide img {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .series-item--wide img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* 글씨 바로 뒤에만 은은한 그늘 */
+.s-hero--slider .hero-content__text {
+  position: relative;
+}
+
+.s-hero--slider .hero-content__text::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -6rem;
+  top: -5rem;
+  width: min(68rem, 100vw);
+  height: calc(100% + 10rem);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.18) 50%, rgba(0, 0, 0, 0));
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+.hero-slides:has(.hero-slide--1.is-active) ~ .hero-content .hero-content__text::before {
+  opacity: 0;
+}
+
+.s-hero--slider .hero-verse {
+  font-weight: 700;
+}
+
+@media screen and (max-width: 600px) {
+  .s-hero--slider .hero-content__text::before {
+    left: 0;
+    width: 100%;
+  }
+}
+
+/* 연간 주요일정 화살표: 동그라미 한가운데 */
+.evs-nav .arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0;
+}
+
+.evs-nav .arrow svg {
+  display: block;
+  width: 2.2rem;
+  height: 2.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 홈 갤러리: 빈칸 없이 채우기 */
+.series-grid {
+  grid-auto-flow: dense;
+}
+
+.series-item--service img {
+  object-position: center 60%;
+}
+
+@media screen and (min-width: 601px) {
+  .series-item--wide::before {
+    content: "";
+    display: block;
+    padding-top: 36.2%;
+  }
+
+  .series-item--wide .gallery-item {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+/* 오시는 길: 버스 번호, 걸어오는 길 */
+.bus-list {
+  max-width: 760px;
+  margin: 1.4rem 0 2.4rem;
+  font-size: 1.7rem;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.bus-list div {
+  display: grid;
+  grid-template-columns: 20rem 1fr;
+  gap: 1.6rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid #dde5f0;
+}
+
+.bus-list dt {
+  margin: 0;
+  color: #173460;
+  font-weight: 700;
+}
+
+.bus-list dd {
+  margin: 0;
+  color: #44546b;
+}
+
+.walk-guide {
+  align-items: center;
+}
+
+.walk-guide img {
+  margin-bottom: 0;
+}
+
+.walk-guide ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: walk;
+}
+
+.walk-guide.car-steps li {
+  position: relative;
+  counter-increment: walk;
+  margin: 0 0 1.2rem;
+  padding: 0 0 0 4rem;
+  color: #44546b;
+  font-size: 1.7rem;
+  line-height: 1.7;
+}
+
+.walk-guide.car-steps li:last-child {
+  margin-bottom: 0;
+}
+
+.walk-guide li::before {
+  content: counter(walk);
+  position: absolute;
+  top: 0.1rem;
+  left: 0;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 50%;
+  background: #173460;
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 2.7rem;
+  text-align: center;
+}
+
+.walk-guide b {
+  color: #173460;
+}
+
+@media screen and (max-width: 768px) {
+  .bus-list {
+    font-size: 1.6rem;
+  }
+
+  .bus-list div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .walk-guide.car-steps {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .walk-guide.car-steps li {
+    font-size: 1.6rem;
+  }
+}
+
+/* 교회 일정: 넓은 화면에서 폭을 넓히고 포스터를 한 줄에 4장 */
+@media screen and (min-width: 1200px) {
+  .page-content .evt-wrap {
+    width: 84%;
+    max-width: 1220px;
+  }
+
+  .evt-wrap .calendar-section {
+    max-width: none;
+  }
+
+  .evt-wrap .evt-cal-grid {
+    gap: 2rem;
+  }
+
+  .evt-wrap .evt-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.4rem 2rem;
+  }
+
+  .evt-wrap .evt-card {
+    margin-right: 0;
+    margin-left: 0;
+    padding-right: 0.8rem;
+    padding-left: 0.8rem;
+  }
+
+  .evt-wrap .evt-name {
+    font-size: 1.8rem;
+    letter-spacing: -0.03em;
+  }
+}
+
+.evt-name,
+.evt-when {
+  word-break: keep-all;
+}
+
+/* 태블릿: 포스터가 화면 밖으로 넘치지 않게 */
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  .evt-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  .evt-wrap .evt-card {
+    margin-right: 0;
+    margin-left: 0;
+    padding-right: 0.8rem;
+    padding-left: 0.8rem;
+  }
+
+  .evt-wrap .evt-name {
+    font-size: 1.8rem;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* 교회 일정: 손을 대면 글자 대신 돋보기 모양 */
+.evt-wrap .gallery-caption {
+  display: none;
+}
+
+.evt-wrap .gallery-item {
+  cursor: zoom-in;
+}
+
+/* 메뉴마다 다른 맨 위 사진 */
+.page-header {
+  background-position: center top;
+}
+
+.page-header h1 {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.page-header--dept,
+.page-header--events {
+  background-position: center;
+}
+
+.page-header--about {
+  background-image: url(../images/header-bgs/church.jpg);
+}
+
+.page-header--dept {
+  background-image: url(../images/header-bgs/park.jpg);
+}
+
+.page-header--worship {
+  background-image: url(../images/header-bgs/cross.jpg);
+}
+
+.page-header--events {
+  background-image: url(../images/header-bgs/leaves.jpg);
+}
+
+@media screen and (max-width: 768px) {
+  .page-header--about,
+  .page-header--worship {
+    background-position: 14% top;
+  }
+
+  .page-header--events {
+    background-position: 75% center;
+  }
+}
+
+/* 교회 사역팀: 아직 사진이 없는 팀은 은은하게 */
+.department-item .team-blank {
+  display: block;
+  margin: 0;
+  box-shadow: none;
+  cursor: default;
+}
+
+.department-item .team-blank:hover {
+  transform: none;
+}
+
+/* 교회 사역팀: 사진에 손을 대면 돋보기 모양 */
+.department-grid .gallery-item,
+.department-grid .gallery-item img {
+  cursor: zoom-in;
+}
+
+/* 부서 소개 아래 사진 3장: 높이를 똑같이 */
+@media screen and (min-width: 769px) {
+  .department-gallery img {
+    display: block;
+    margin: 0;
+    aspect-ratio: 16 / 10;
+    object-position: center 70%;
+  }
+}
+
+/* 첫 화면 표어, 말씀을 위로 올려서 얼굴을 가리지 않게 */
+.s-hero--slider .hero-content__text {
+  top: -14vh;
+}
+
+@media screen and (max-width: 600px) {
+  .s-hero--slider .hero-content__text {
+    top: -11vh;
+  }
+}

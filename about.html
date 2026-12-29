@@ -4,7 +4,7 @@
     <!--- basic page needs
     ================================================== -->
     <meta charset="utf-8" />
-    <title>교회소개 | 아천동교회</title>
+    <title>오시는 길 | 아천동교회</title>
     <meta name="description" content="아천동교회 교회소개" />
     <meta name="author" content="" />
     <link rel="canonical" href="https://www.acdc.or.kr/about.html" />
@@ -16,7 +16,7 @@
     <!-- CSS
     ================================================== -->
     <link rel="stylesheet" href="./css/base.css" />
-    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/main.css?v=20261229zi" />
 
     <!-- script
     ================================================== -->
@@ -67,7 +67,7 @@
     <nav class="church-menu">
       <ul>
         <li><a href="greeting.html">인사말</a></li>
-        <li><a href="history.html">주요 연혁</a></li>
+        <li><a href="history.html">교회 연혁</a></li>
         <li><a href="leaders.html">섬기는 이</a></li>
         <li><a href="about.html" class="active">오시는 길</a></li>
       </ul>
@@ -83,200 +83,214 @@
           <h2><a href="greeting.html">교회소개</a></h2>
           <ul>
             <li><a href="greeting.html">인사말</a></li>
-            <li><a href="history.html">주요연혁</a></li>
-            <li><a href="leaders.html">섬기는 이</a></li>
+            <li>
+              <a href="history.html">교회 연혁</a>
+              <ul class="side-sub">
+                <li><a href="history.html">주요 연혁</a></li>
+                <li><a href="history-detail.html">자세한 연혁</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="leaders.html">섬기는 이</a>
+              <ul class="side-sub">
+                <li><a href="leaders.html">교역자 · 선교사</a></li>
+                <li><a href="elders.html">장로</a></li>
+              </ul>
+            </li>
             <li><a href="about.html">오시는 길</a></li>
           </ul>
         </div>
 
         <!-- 오른쪽 내용 -->
         <div class="leaders-content">
-          <div class="location-box">
-            <div class="location-map gallery-item">
-              <a href="images/location-map.png" target="_blank">
-                <img src="images/location-map.png" alt="교회 위치 지도" />
-                <div class="gallery-caption">클릭해서 크게 보기</div>
-              </a>
-            </div>
-            <div class="location-box">
-              <div class="location-info">
-                <h3>주소</h3>
-                <p>경기도 구리시 아치울길 22번길 23-9 <br />(아천동 364-1)</p>
-              </div>
-              <div class="map-buttons-inline">
-                <a
-                  href="https://place.map.kakao.com/11107135"
-                  target="_blank"
-                  class="map-btn"
-                >
-                  <span>카카오맵<br />바로가기</span>
-                </a>
-                <a
-                  href="https://naver.me/FN7VN2Qv"
-                  target="_blank"
-                  class="map-btn"
-                >
-                  <span>네이버맵<br />바로가기</span>
-                </a>
-              </div>
-            </div>
+          <h2 class="history-title page-title">오시는 길</h2>
+
+          <!-- 카카오맵 약도 (map.kakao.com > 약도 만들기에서 만든 것) -->
+          <div class="church-map">
+            <div
+              id="daumRoughmapContainer1798517379658"
+              class="root_daum_roughmap root_daum_roughmap_landing"
+            ></div>
+            <script
+              charset="UTF-8"
+              class="daum_roughmap_loader_script"
+              src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"
+            ></script>
+            <script charset="UTF-8">
+              /* 핀 그림이 깨지면 https 주소로 다시 받고, 그래도 안 되면 빨간 핀으로 바꿈 */
+              document
+                .getElementById("daumRoughmapContainer1798517379658")
+                .addEventListener(
+                  "error",
+                  (e) => {
+                    const img = e.target;
+                    if (img.tagName !== "IMG" || img.dataset.fixed === "2") return;
+                    if (!img.dataset.fixed && img.src.startsWith("file:")) {
+                      img.dataset.fixed = "1";
+                      img.src = img.src.replace(/^file:\/*/, "https://");
+                    } else {
+                      img.dataset.fixed = "2";
+                      img.style.objectFit = "contain";
+                      img.style.objectPosition = "center bottom";
+                      img.src = "images/map-pin.svg";
+                    }
+                  },
+                  true,
+                );
+
+              if (window.daum && daum.roughmap) {
+                new daum.roughmap.Lander({
+                  timestamp: "1798517379658",
+                  key: "7it3uaya3wh",
+                  mapHeight: window.innerWidth < 768 ? "320" : "480",
+                }).render();
+              } else {
+                /* 지도를 못 불러왔을 때만 보이는 링크 */
+                document.getElementById(
+                  "daumRoughmapContainer1798517379658",
+                ).innerHTML =
+                  '<a class="map-fallback" href="https://place.map.kakao.com/11107135" target="_blank" rel="noopener">카카오맵에서 위치 보기</a>';
+              }
+            </script>
           </div>
+
+          <dl class="church-contact">
+            <div>
+              <dt>주소</dt>
+              <dd>경기도 구리시 아치울길 22번길 23-9 (아천동 364-1)</dd>
+            </div>
+            <div>
+              <dt>전화</dt>
+              <dd><a href="tel:031-563-5903">031-563-5903</a></dd>
+            </div>
+          </dl>
+
           <div class="location-details">
-            <h3 class="location-title">전화 문의</h3>
-            <p class="location-text">031-563-5903</p>
-
-            <hr class="divider" />
-
             <h3 class="location-title">자차 이용 시</h3>
-            <p class="location-text">주차장 이용 시 교회 뒷편을 이용합니다.</p>
+            <div class="car-guide">
+              <strong>차로 오실 때는 내비게이션보다 교회 표지판을 따라와 주세요</strong>
+              <p>
+                내비게이션이 알려 주는 길과 실제로 차가 들어오는 길이 다릅니다.
+                아래 사진의 표지판 두 곳을 확인해 주세요.
+              </p>
+            </div>
+            <ol class="car-steps">
+              <li>
+                <a
+                  href="images/way-sign-1.jpg?v=2"
+                  class="step-photo"
+                  data-title="1. 교회가 보이면 오른쪽 길로"
+                >
+                  <img
+                    src="images/way-sign-1.jpg?v=2"
+                    alt="교회가 보이면 오른쪽 길로. 표지판과 가는 방향을 표시한 사진"
+                    loading="lazy"
+                  />
+                </a>
+                <strong>교회가 보이면 오른쪽 길로</strong>
+                <p>전봇대의 표지판을 지나 <b>오른쪽 길</b>로 가세요.</p>
+              </li>
+              <li>
+                <a
+                  href="images/way-sign-2.jpg?v=2"
+                  class="step-photo"
+                  data-title="2. 다음 표지판에서 왼쪽으로"
+                >
+                  <img
+                    src="images/way-sign-2.jpg?v=2"
+                    alt="다음 표지판에서 왼쪽으로. 표지판과 가는 방향을 표시한 사진"
+                    loading="lazy"
+                  />
+                </a>
+                <strong>다음 표지판에서 왼쪽으로</strong>
+                <p>왼쪽으로 올라오다 표지판이 또 보이면 <b>한 번 더 왼쪽</b>입니다.</p>
+              </li>
+            </ol>
+            <p class="location-text">
+              주차장은 교회 뒷편에 있습니다. 뒷편 주차장을 이용해 주세요.
+            </p>
 
             <h3 class="location-title">버스 이용 시</h3>
-
-            <div class="bus-section">
-              <h4>서울에서 오실 때</h4>
-              <p>
-                <strong>버스노선:</strong> 1, 1-1, 9, 92, 93, 95, 97, 15, 78,
-                200-1번<br />
-                <strong>출발:</strong> 강변역, 광나루역<br />
-                <strong>도착:</strong> 아치울 마을
-              </p>
-              <p>
-                <strong>버스노선:</strong> 23, 1-4번<br />
-                <strong>출발:</strong> 천호역<br />
-                <strong>도착:</strong> 아치울 마을
-              </p>
+            <div class="car-guide">
+              <strong>아치울마을 정류장에서 내려 주세요</strong>
+              <p>버스 시간은 지도 앱에서 확인해 주세요.</p>
             </div>
+            <dl class="bus-list">
+              <div>
+                <dt>강변역 · 광나루역에서</dt>
+                <dd>1, 1-1, 9, 92, 93, 95, 97번</dd>
+              </div>
+              <div>
+                <dt>천호역에서</dt>
+                <dd>1-4, 23번</dd>
+              </div>
+              <div>
+                <dt>구리역에서</dt>
+                <dd>1, 1-4, 9, 23, 92, 93, 95, 97번</dd>
+              </div>
+            </dl>
 
-            <div class="bus-section">
-              <h4>구리에서 오실 때</h4>
-              <p>
-                <strong>버스노선:</strong> 97, 23, 1-4, 95, 9, 93, 92, 1번<br />
-                <strong>출발:</strong> 구리역<br />
-                <strong>도착:</strong> 아치울 마을
-              </p>
-              <p>
-                <strong>버스노선:</strong> 1, 1-1번<br />
-                <strong>출발:</strong> 동구릉역<br />
-                <strong>도착:</strong> 아치울 마을
-              </p>
-              <p>
-                <strong>버스노선:</strong> 95, 93, 15번<br />
-                <strong>출발:</strong> 장자호수공원역<br />
-                <strong>도착:</strong> 아치울 마을
-              </p>
+            <h3 class="location-title">정류장에서 걸어오실 때</h3>
+            <div class="walk-guide car-steps">
+              <a
+                href="images/way-sign-walk.jpg"
+                class="step-photo"
+                data-title="걸어오실 때는 교회 표지판에서 왼쪽으로"
+              >
+                <img
+                  src="images/way-sign-walk.jpg"
+                  alt="교회 표지판이 있는 전봇대에서 왼쪽 길로 올라가는 방향을 표시한 사진"
+                  loading="lazy"
+                />
+              </a>
+              <ol>
+                <li>정류장에서 <b>편의점</b>을 지나옵니다.</li>
+                <li><b>포도빌 골목</b>으로 들어옵니다.</li>
+                <li>교회 표지판이 보이면 <b>왼쪽 길</b>로 올라오세요.</li>
+              </ol>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Social
-    ================================================== -->
-    <section class="s-social">
-      <div class="row social-content">
-        <div class="column">
-          <ul class="social-list">
-            <li class="social-list__item">
-              <a
-                href="https://youtube.com/channel/UCDaouPzxLvwSefpO3Cc82Og?si=CCJbCwV-l4S1bJ1q"
-                target="_blank"
-                title=""
-              >
-                <span
-                  class="social-list__icon social-list__icon--youtube"
-                ></span>
-                <span class="social-list__text">Youtube</span>
-              </a>
-            </li>
-            <li class="social-list__item">
-              <a
-                href="https://www.instagram.com/acheon_dong_church?igsh=MTI3YzFyMGkzZnVlYg%3D%3D&utm_source=qr"
-                target="_blank"
-                title=""
-              >
-                <span
-                  class="social-list__icon social-list__icon--instagram"
-                ></span>
-                <span class="social-list__text">Instagram</span>
-              </a>
-            </li>
-            <li class="social-list__item">
-              <a
-                href="https://cafe.naver.com/acheondongchurch"
-                target="_blank"
-                title=""
-              >
-                <span class="social-list__icon social-list__icon--naver"></span>
-                <span class="social-list__text">Naver Cafe</span>
-              </a>
-            </li>
-            <li class="social-list__item">
-              <a
-                href="mailto:acheondong3641@gmail.com"
-                target="_blank"
-                title=""
-              >
-                <span class="social-list__icon social-list__icon--email"></span>
-                <span class="social-list__text">Email</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <!-- end social-content -->
-    </section>
-    <!-- end s-social -->
 
     <!-- footer
     ================================================== -->
     <footer class="s-footer">
       <div class="row footer-top">
-        <div class="column large-4 medium-5 tab-full">
-          <div class="footer-logo">
-            <a class="site-footer-logo" href="index.html">
-              <img src="images/logo.png" alt="Homepage" />
+        <div class="column">
+          <div class="foot-head">
+            <a class="foot-logo" href="index.html">
+              <img src="images/logo.png" alt="아천동교회" />
             </a>
+            <nav aria-label="하단 메뉴">
+              <ul class="foot-menu">
+                <li><a href="index.html">처음으로</a></li>
+                <li><a href="greeting.html">교회소개</a></li>
+                <li><a href="worship.html">예배안내</a></li>
+                <li><a href="about.html">오시는길</a></li>
+              </ul>
+            </nav>
           </div>
-          <!-- footer-logo -->
-          <p class="auto-break">
+          <p class="foot-text">
             이곳까지 함께해주셔서 감사합니다.<br />
             아천동교회는 언제나 열린 마음으로 누구든 하나님의 사랑 안에서 평안
-            얻기를 소망합니다. 작은 만남이 큰 위로가 되고, 작은 발걸음이 새로운
-            믿음의 길이 되기를 바랍니다. 언제나 여러분을 위해 기도하며
-            기다립니다.
+            얻기를 소망합니다.
+            <br class="foot-br" />작은 만남이 큰 위로가 되고, 작은 발걸음이
+            새로운 믿음의 길이 되기를 바랍니다.
+            <br class="foot-br" />언제나 여러분을 위해 기도하며 기다립니다.
           </p>
-        </div>
-        <div class="column large-half tab-full">
-          <div class="row">
-            <div class="column large-7 medium-full">
-              <h4 class="h6">오시는 길</h4>
-              <p>
-                아천동교회 <br />
-                경기도 구리시 아치울길 22번길 23-9 <br />
-                (아천동 364-1)<br />
-                T. 031-563-5903
-              </p>
-
-              <p>
-                <a
-                  href="https://naver.me/FN7VN2Qv"
-                  target="_blank"
-                  class="btn btn--footer"
-                  >지도 확인하기</a
-                >
-              </p>
-            </div>
-            <div class="column large-5 medium-full">
-              <h4 class="h6">Quick Links</h4>
-              <ul class="footer-list">
-                <li><a href="index.html">홈</a></li>
-                <li><a href="about.html">교회 소개</a></li>
-                <li><a href="departments.html">부서 소개</a></li>
-                <li><a href="worship.html">예배 안내</a></li>
-                <li><a href="events.html">교회 일정</a></li>
-              </ul>
-            </div>
-          </div>
+          <address class="foot-addr">
+            <span>경기도 구리시 아치울길 22번길 23-9 (아천동 364-1)</span>
+            <span>전화 : <a href="tel:031-563-5903">031-563-5903</a></span>
+            <span
+              >이메일 :
+              <a href="mailto:acheondong3641@gmail.com"
+                >acheondong3641@gmail.com</a
+              ></span
+            >
+          </address>
         </div>
       </div>
       <!-- end footer-top -->
@@ -316,5 +330,6 @@
     <script src="js/jquery-3.2.1.min.js"></script>
     <script src="js/plugins.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/poster-view.js?v=3"></script>
   </body>
 </html>

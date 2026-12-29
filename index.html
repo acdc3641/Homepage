@@ -175,7 +175,7 @@
     <!-- CSS
     ================================================== -->
     <link rel="stylesheet" href="./css/base.css" />
-    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/main.css?v=20261229zm" />
     <!-- favicons
     ================================================== -->
     <link rel="apple-touch-icon" sizes="180x180" href="./favicon.png" />
@@ -257,29 +257,64 @@
 
     <!-- hero
     ================================================== -->
-    <section
-      class="s-hero"
-      data-parallax="scroll"
-      data-image-src="images/hero-bg-43.jpg"
-      data-natural-width="3000"
-      data-natural-height="2000"
-      data-position-y="center"
-    >
+    <section class="s-hero s-hero--slider">
+      <!-- 첫 화면 사진: 바꾸려면 아래 img의 src만 수정 -->
+      <div class="hero-slides">
+        <img
+          class="hero-slide hero-slide--1 is-active"
+          src="images/hero-bg-43.jpg"
+          alt="아천동교회 전경"
+          fetchpriority="high"
+        />
+        <img
+          class="hero-slide hero-slide--2"
+          src="images/hero-slide-2.jpg?v=2"
+          alt="본당 십자가 앞 단체 사진"
+          fetchpriority="low"
+        />
+        <img
+          class="hero-slide hero-slide--3"
+          src="images/hero-slide-3.jpg"
+          alt="본당 십자가 앞에 선 청년들"
+          fetchpriority="low"
+        />
+        <img
+          class="hero-slide hero-slide--4"
+          src="images/hero-slide-4.jpg?v=2"
+          alt="성탄 축하예배 단체사진"
+          fetchpriority="low"
+        />
+      </div>
+
       <div class="row hero-content">
         <div class="column large-full hero-content__text">
           <h1>
-            <span>용서, 사랑의</span>
-            <span>시작 입니다</span>
+            <span>그리스도 안에서</span>
+            <span>하나 되는 교회</span>
           </h1>
 
-          <div class="hero-content__buttons">
-            <a href="greeting.html" class="btn btn--stroke">교회 소개</a>
-            <a href="events.html" class="btn btn--stroke">행사 및 일정</a>
-          </div>
+          <p class="hero-verse">
+            그들로 온전함을 이루어 하나가 되게 하려 함은
+            <span>(요 17:23)</span>
+          </p>
         </div>
         <!-- end hero-content__text -->
       </div>
       <!-- end hero-content -->
+
+      <!-- 사진 넘기기 버튼 (점은 사진 수에 맞춰 자동 생성) -->
+      <div class="hero-controls" role="group" aria-label="첫 화면 사진 넘기기">
+        <button type="button" class="hero-prev" aria-label="이전 사진">
+          &#10094;
+        </button>
+        <div class="hero-dots"></div>
+        <button type="button" class="hero-next" aria-label="다음 사진">
+          &#10095;
+        </button>
+        <button type="button" class="hero-pause" aria-label="자동 넘김 멈추기">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
 
       <ul class="hero-social">
         <li class="hero-social__title">Follow Us</li>
@@ -311,119 +346,233 @@
 
     <!-- about
     ================================================== -->
-    <section id="about" class="s-about">
-      <div class="row row-y-center about-content">
-        <div class="column large-half medium-full">
-          <p class="lead">
+    <section id="about" class="wel">
+      <div class="wel-in">
+        <div class="wel-text">
+          <h2>모든 분을 <em>환영합니다</em></h2>
+          <p>
             우리 주 예수 그리스도의 몸된 교회로서, 모든 세대가 복음 안에서 하나
-            되고, 하나님의 영광을 위해 함께 살아보시려는 모든 분을 환영합니다.
-            <br /><br />
-            이곳을 찾으신 여러분 한 분 한 분이 하나님의 사랑과 은혜 안에서
-            회복과 위로, 믿음의 도전을 경험하시기를 소망합니다.
+            되고, <br class="wel-br" />하나님의 영광을 위해 함께 살아보시려는 모든 분을 환영합니다.
           </p>
-          <a href="greeting.html" class="btn btn--primary btn--about"
-            >자세한 교회 안내</a
-          >
+          <p>
+            이곳을 찾으신 여러분 한 분 한 분이 하나님의 사랑과 은혜 안에서
+            <br class="wel-br" />회복과 위로, 믿음의 도전을 경험하시기를 소망합니다.
+          </p>
+          <a href="greeting.html" class="wel-link">자세한 교회 안내</a>
         </div>
 
-        <div class="column large-half medium-full">
-          <ul class="about-sched">
-            <li>
-              <h4>주일 본예배</h4>
-              <p>
-                주일 - 오전 10:00 | 오전 11:30 <br />
-                아천동 교회 3층 본당
-              </p>
-            </li>
-            <li>
-              <h4>수요 기도회</h4>
-              <p>
-                수요일 - 오후 07:30 <br />
-                아천동 교회 3층 본당
-              </p>
-            </li>
-            <li>
-              <h4>금요 기도회</h4>
-              <p>
-                금요일 - 오후 09:00 <br />
-                아천동 교회 3층 본당
-              </p>
-            </li>
-            <li>
-              <h4>새벽 기도회</h4>
-              <p>
-                화, 수, 목, 금요일 - 오전 05:30 <br />
-                아천동 교회 3층 본당
-              </p>
-            </li>
-          </ul>
-          <!-- end about-sched-->
-        </div>
+        <ul class="wel-list">
+          <li class="wel-item wel-item--sun">
+            <svg class="wel-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2v6M9.8 4.2h4.4M12 8l-6 4.5V21h12v-8.500z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4M3 21h18"/>
+            </svg>
+            <h3>주일 대예배</h3>
+            <p>주일</p>
+            <div class="wel-times">
+              <span class="wel-time"><small>오전</small>10:00</span>
+              <span class="wel-time"><small>오전</small>11:30</span>
+            </div>
+          </li>
+          <li class="wel-item wel-item--wed">
+            <svg class="wel-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 6.500C10 5 7 4.500 3 4.700V18.500c4-.2 7 .3 9 1.800 2-1.500 5-2 9-1.800V4.700C17 4.500 14 5 12 6.500zM12 6.500v13.800"/>
+            </svg>
+            <h3>수요 기도회</h3>
+            <p>수요일</p>
+            <div class="wel-times">
+              <span class="wel-time"><small>오후</small>7:30</span>
+            </div>
+          </li>
+          <li class="wel-item wel-item--fri">
+            <svg class="wel-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/><path d="M17 4v4M15 6h4"/>
+            </svg>
+            <h3>금요 기도회</h3>
+            <p>금요일</p>
+            <div class="wel-times">
+              <span class="wel-time"><small>오후</small>9:00</span>
+            </div>
+          </li>
+          <li class="wel-item wel-item--dawn">
+            <svg class="wel-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 5v4M4.500 10.500l2 2M19.500 10.500l-2 2M7 21.500h10"/>
+            </svg>
+            <h3>새벽 기도회</h3>
+            <p>화·수·목·금요일</p>
+            <div class="wel-times">
+              <span class="wel-time"><small>오전</small>5:30</span>
+            </div>
+          </li>
+        </ul>
+
+        <p class="wel-place">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.500s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z" />
+            <circle cx="12" cy="9.500" r="2.500" />
+          </svg>
+          <span>아천동교회 3층 본당 <small>(교회학교 예배 제외)</small></span>
+        </p>
       </div>
-      <!-- end about-content -->
     </section>
     <!-- end s-about -->
 
     <!-- connect
     ================================================== -->
-    <section class="s-connect">
-      <div class="row connect-content">
-        <div class="column column-left">
-          <a
-            href="https://youtube.com/channel/UCDaouPzxLvwSefpO3Cc82Og?si=rFK1JFqHyx3qSlUB"
-            target="_blank"
-            class="youtube-link"
+    <!-- 유튜브 안내 -->
+    <section class="yt">
+      <div class="home-in yt-in">
+        <a href="https://youtube.com/channel/UCDaouPzxLvwSefpO3Cc82Og?si=rFK1JFqHyx3qSlUB" target="_blank" rel="noopener" class="youtube-link">
+          <img src="images/youtube-1.png" alt="아천동교회 유튜브 채널 열기" />
+        </a>
+        <div>
+          <h2>유튜브로도 함께 예배해요</h2>
+          <ul class="yt-list">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="2.500" /><path d="M7.500 16.500a6.400 6.400 0 0 1 0-9M16.500 7.500a6.400 6.400 0 0 1 0 9M4.500 19.500a10.600 10.600 0 0 1 0-15M19.500 4.500a10.600 10.600 0 0 1 0 15" />
+              </svg>
+              <div>
+                <h3>주일 예배 라이브</h3>
+                <p>주일 예배를 실시간으로 함께 드릴 수 있습니다.</p>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 6.500C10 5 7 4.500 3 4.700V18.500c4-.2 7 .3 9 1.800 2-1.500 5-2 9-1.800V4.700C17 4.500 14 5 12 6.500zM12 6.500v13.800" />
+              </svg>
+              <div>
+                <h3>김상호 목사님 설교</h3>
+                <p>지난 주일 말씀을 녹화 영상으로 다시 들을 수 있습니다.</p>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 18V5.500l11-2V16" /><circle cx="6.500" cy="18" r="2.500" /><circle cx="17.500" cy="16" r="2.500" />
+              </svg>
+              <div>
+                <h3>할렐루야 찬양대 찬양</h3>
+                <p>예배 때 드린 찬양을 녹화 영상으로 만나보세요.</p>
+              </div>
+            </li>
+          </ul>
+          <a href="https://youtube.com/channel/UCDaouPzxLvwSefpO3Cc82Og?si=rFK1JFqHyx3qSlUB" target="_blank" rel="noopener" class="home-btn"
+            >유튜브 채널 바로가기</a
           >
-            <img
-              src="images/youtube-1.png"
-              alt="유튜브 링크 이미지"
-              style="width: 100%; height: auto"
-            />
-          </a>
-        </div>
-        <div class="column column-right">
-          <h3 class="display-1">부서 소개</h3>
-          <p>
-            교회 사역 팀은 찬양, 예배, 봉사, 친교 등 <br class="mobile-hide" />
-            다양한 분야에서 섬김과 나눔을 실천하며, <br class="mobile-hide" />
-            교회 학교는 영유아부터 청소년, 청년에 이르기까지
-            <br class="mobile-hide" />
-            다음 세대가 믿음 안에서 성장하도록 돕고 있습니다.
-            <br class="mobile-hide" />
-            모든 부서는 하나님께서 주신 사명을 따라 <br class="mobile-hide" />
-            한 마음으로 예배하며, 사랑으로 함께 걸어갑니다.
-          </p>
-          <a href="departments.html" class="btn btn--primary h-full-width"
-            >부서 소개 바로가기
-          </a>
         </div>
       </div>
-      <!-- end connect-content  -->
     </section>
-    <!-- end s-connect -->
+
+    <!-- 부서 소개 -->
+    <section class="dept">
+      <div class="home-in">
+        <div class="dept-head">
+          <h2>부서 소개</h2>
+          <div>
+            <p>
+              교회 사역팀은 찬양, 예배, 봉사, 친교 등 다양한 분야에서 섬김과
+              나눔을 실천하며, 교회 학교는 영유아부터 청소년, 청년에 이르기까지
+              다음 세대가 믿음 안에서 성장하도록 돕고 있습니다.
+            </p>
+            <p>
+              모든 부서는 하나님께서 주신 사명을 따라 한 마음으로 예배하며,
+              사랑으로 함께 걸어갑니다.
+            </p>
+          </div>
+        </div>
+        <ul class="dept-list">
+          <li>
+            <a href="departments.html">
+              <img
+                src="images/home-ministry.jpg?v=2"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <h3>교회 사역팀</h3>
+              <p>찬양·예배·봉사·친교</p>
+            </a>
+          </li>
+          <li>
+            <a href="children.html">
+              <img
+                src="images/home-children.jpg?v=2"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <h3>유치·아동부</h3>
+              <p>만 4세 ~ 만 12세</p>
+            </a>
+          </li>
+          <li>
+            <a href="teen.html">
+              <img
+                src="images/home-teen.jpg?v=4"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <h3>청소년부</h3>
+              <p>만 13세 ~ 만 18세</p>
+            </a>
+          </li>
+          <li>
+            <a href="young.html">
+              <img
+                src="images/home-young.jpg"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <h3>청년부</h3>
+              <p>만 19세 이상</p>
+            </a>
+          </li>
+        </ul>
+        <div class="dept-more">
+          <a href="departments.html" class="home-btn">부서 소개 자세히 보기</a>
+        </div>
+      </div>
+    </section>
 
     <!-- events
     ================================================== -->
     <section class="s-events">
-      <div class="row events-header">
-        <div class="column">
-          <h3 class="display-1">주요 일정</h3>
+      <div class="home-in">
+        <div class="evs-head">
+          <h2>연간 주요일정</h2>
+          <a href="events.html" class="evs-all">지난 일정까지 모두 보기</a>
+          <div class="evs-nav">
+            <button class="arrow left" type="button" aria-label="이전 포스터">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="14.5,5 7.5,12 14.5,19" /></svg>
+            </button>
+            <button class="arrow right" type="button" aria-label="다음 포스터">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9.5,5 16.5,12 9.5,19" /></svg>
+            </button>
+          </div>
         </div>
-      </div>
-      <!-- end event-header -->
-
-      <section class="carousel" aria-label="행사 알림">
-        <button class="arrow left" type="button" aria-label="이전">
-          &#10094;
-        </button>
-
-        <div class="track">
-          <!-- 포스터들 -->
+        <!-- 2026년 1월~12월 포스터만. 이전 것은 교회일정(events.html)에 있음 -->
+        <div class="carousel" role="region" aria-label="연간 주요일정 포스터">
+          <div class="track">
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img33.jpg">
+              <img
+                src="images/event/img33.jpg"
+                alt="2026 송구 영신 예배 포스터"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="caption">
+                <div class="cap-title">2026 송구 영신 예배</div>
+                <div class="cap-meta">일정 : 12월 31일(목) 오후 11:30</div>
+              </figcaption>
+            </a>
+          </figure>
+          <figure class="card">
+            <a class="card-link" href="images/event/img30.jpg">
               <img
                 src="images/event/img30.jpg"
-                alt="포스터30"
+                alt="이수원 원로, 공로 장로 추대 예식 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -434,10 +583,38 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img32.jpg">
+              <img
+                src="images/event/img32.jpg"
+                alt="2026 성탄 축하예배 포스터"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="caption">
+                <div class="cap-title">2026 성탄 축하예배</div>
+                <div class="cap-meta">일정 : 12월 25일(금) 오전 11:00</div>
+              </figcaption>
+            </a>
+          </figure>
+          <figure class="card">
+            <a class="card-link" href="images/event/img31.jpg">
+              <img
+                src="images/event/img31.jpg"
+                alt="2026 성탄 축하 발표 포스터"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="caption">
+                <div class="cap-title">2026 성탄 축하 발표</div>
+                <div class="cap-meta">일정 : 12월 20일(주일) 오후 2:30</div>
+              </figcaption>
+            </a>
+          </figure>
+          <figure class="card">
+            <a class="card-link" href="images/event/img29.jpg">
               <img
                 src="images/event/img29.jpg"
-                alt="포스터29"
+                alt="2026년 성경 퀴즈대회 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -448,10 +625,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img28.jpg">
               <img
                 src="images/event/img28.jpg"
-                alt="포스터28"
+                alt="2026년 가을 심방 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -462,10 +639,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img27.jpg">
               <img
                 src="images/event/img27.jpg"
-                alt="포스터27"
+                alt="추수감사주일예배 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -476,10 +653,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img26.jpg">
               <img
                 src="images/event/img26.jpg"
-                alt="포스터26"
+                alt="2026년 아치울 작은 음악회 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -490,10 +667,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img25.jpg">
               <img
                 src="images/event/img25.jpg"
-                alt="포스터25"
+                alt="2026년 솔로몬 여름수련회 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -504,10 +681,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img24.jpg">
               <img
                 src="images/event/img24.jpg"
-                alt="포스터24"
+                alt="2026년 예사공 여름수련회 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -518,10 +695,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img23.jpg">
               <img
                 src="images/event/img23.jpg"
-                alt="포스터23"
+                alt="2026년 주일학교 여름행사 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -532,10 +709,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img22-small.jpg">
               <img
-                src="images/event/img22.jpg"
-                alt="포스터22"
+                src="images/event/img22-small.jpg"
+                alt="온세대 연합예배 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -546,10 +723,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img21.jpg">
               <img
                 src="images/event/img21.jpg"
-                alt="포스터21"
+                alt="교육부 연합 야외예배 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -560,10 +737,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img20.jpg">
               <img
                 src="images/event/img20.jpg"
-                alt="포스터20"
+                alt="어버이 주일 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -574,10 +751,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img19.jpg">
               <img
                 src="images/event/img19.jpg"
-                alt="포스터19"
+                alt="부활주일 연합예배 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -588,10 +765,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img18.png">
               <img
                 src="images/event/img18.png"
-                alt="포스터18"
+                alt="고난주간 특별새벽기도회 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -602,10 +779,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img17.jpg">
               <img
                 src="images/event/img17.jpg"
-                alt="포스터17"
+                alt="사무엘다니엘 겨울수련회 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -616,10 +793,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img16-small.jpg">
               <img
-                src="images/event/img16.png"
-                alt="포스터16"
+                src="images/event/img16-small.jpg"
+                alt="2026 솔로몬 겨울수련회 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -630,10 +807,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img15-small.jpg">
               <img
-                src="images/event/img15.jpg"
-                alt="포스터15"
+                src="images/event/img15-small.jpg"
+                alt="2026 제직 헌신 예배 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -644,10 +821,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img14-small.jpg">
               <img
-                src="images/event/img14.jpg"
-                alt="포스터14"
+                src="images/event/img14-small.jpg"
+                alt="2026 예사공 겨울수련회 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -658,10 +835,10 @@
             </a>
           </figure>
           <figure class="card">
-            <a class="card-link" href="events.html">
+            <a class="card-link" href="images/event/img13-small.jpg">
               <img
-                src="images/event/img13.jpg"
-                alt="포스터13"
+                src="images/event/img13-small.jpg"
+                alt="2026 신년축복새벽기도회 포스터"
                 loading="lazy"
                 decoding="async"
               />
@@ -673,187 +850,39 @@
               </figcaption>
             </a>
           </figure>
-          <figure class="card">
-            <a class="card-link" href="events.html">
-              <img
-                src="images/event/img12.jpg"
-                alt="포스터12"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="caption">
-                <div class="cap-title">2025 송구 영신 예배</div>
-                <div class="cap-meta">일정 : 12월 31일(수) 오후 11:30</div>
-              </figcaption>
-            </a>
-          </figure>
-          <figure class="card">
-            <a class="card-link" href="events.html">
-              <img
-                src="images/event/img11.png"
-                alt="포스터11"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="caption">
-                <div class="cap-title">2025 성탄절 축하예배</div>
-                <div class="cap-meta">일정 : 12월 25일(목) 오전 11:00</div>
-              </figcaption>
-            </a>
-          </figure>
-          <figure class="card">
-            <a class="card-link" href="events.html">
-              <img
-                src="images/event/img10.png"
-                alt="포스터10"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="caption">
-                <div class="cap-title">2025 성탄 축하 발표</div>
-                <div class="cap-meta">일정 : 12월 21일(주일) 오후 2:30</div>
-              </figcaption>
-            </a>
-          </figure>
-          <figure class="card">
-            <a class="card-link" href="events.html">
-              <img
-                src="images/event/img9.png"
-                alt="포스터9"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="caption">
-                <div class="cap-title">2025 하반기 성경퀴즈대회</div>
-                <div class="cap-meta">일정 : 11월 23일(주일) 오후 2:00</div>
-              </figcaption>
-            </a>
-          </figure>
-          <figure class="card">
-            <a class="card-link" href="events.html">
-              <img
-                src="images/event/img8.png"
-                alt="포스터8"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="caption">
-                <div class="cap-title">제 20회 아치울 작은 음악회</div>
-                <div class="cap-meta">일정 : 9월 28일(주일) 오후 2:00-4:00</div>
-              </figcaption>
-            </a>
-          </figure>
-          <figure class="card">
-            <a class="card-link" href="events.html">
-              <img
-                src="images/event/img1.png"
-                alt="포스터1"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="caption">
-                <div class="cap-title">교육부 헌신 예배</div>
-                <div class="cap-meta">일정 : 8월 31일(주일) 오후 2:30</div>
-              </figcaption>
-            </a>
-          </figure>
-          <figure class="card">
-            <a class="card-link" href="events.html">
-              <img
-                src="images/event/img2.png"
-                alt="포스터2"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="caption">
-                <div class="cap-title">남선교회 헌신 예배</div>
-                <div class="cap-meta">일정 : 7월 27일(주일) 오후 2:00</div>
-              </figcaption>
-            </a>
-          </figure>
-          <figure class="card">
-            <a class="card-link" href="events.html">
-              <img
-                src="images/event/img3.png"
-                alt="포스터3"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="caption">
-                <div class="cap-title">사무엘다니엘 여름 수련회</div>
-                <div class="cap-meta">일정 : 7월 26일(토)-27일(주일)</div>
-              </figcaption>
-            </a>
-          </figure>
-          <figure class="card">
-            <a class="card-link" href="events.html">
-              <img
-                src="images/event/img4.png"
-                alt="포스터4"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="caption">
-                <div class="cap-title">솔로몬 여름 수련회</div>
-                <div class="cap-meta">일정 : 7월 18일(금)-20일(주일)</div>
-              </figcaption>
-            </a>
-          </figure>
-          <figure class="card">
-            <a class="card-link" href="events.html">
-              <img
-                src="images/event/img5.png"
-                alt="포스터5"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="caption">
-                <div class="cap-title">예사공 여름 수련회</div>
-                <div class="cap-meta">일정 : 6월 20일(금)-22일(주일)</div>
-              </figcaption>
-            </a>
-          </figure>
-          <figure class="card">
-            <a class="card-link" href="events.html">
-              <img
-                src="images/event/img6.png"
-                alt="포스터6"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="caption">
-                <div class="cap-title">온세대 연합 예배</div>
-                <div class="cap-meta">일정 : 5월 25일(주일) 오전 11:30</div>
-              </figcaption>
-            </a>
-          </figure>
-          <figure class="card">
-            <a class="card-link" href="events.html">
-              <img
-                src="images/event/img7.png"
-                alt="포스터7"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="caption">
-                <div class="cap-title">장로 임직 예식</div>
-                <div class="cap-meta">일정 : 5월 18일(주일) 오후 2:30</div>
-              </figcaption>
-            </a>
-          </figure>
+          </div>
         </div>
-
-        <button class="arrow right" type="button" aria-label="다음">
-          &#10095;
-        </button>
-      </section>
+      </div>
     </section>
+
 
     <!-- series
     ================================================== -->
     <section class="s-series">
       <div class="series-grid">
+        <div class="series-item series-item--wide">
+          <a
+            href="images/series/edu-picnic-group.jpg"
+            data-lightbox="gallery"
+            data-title="교육부 야외예배"
+            class="gallery-item"
+          >
+            <img src="images/series/edu-picnic-group.jpg" alt="교육부 야외예배" loading="lazy" decoding="async" />
+            <div class="gallery-caption">교육부 야외예배</div>
+          </a>
+        </div>
         <div class="series-item">
+          <a
+            href="images/series/edu-picnic-lunch.jpg"
+            data-lightbox="gallery"
+            data-title="야외예배 점심시간"
+            class="gallery-item"
+          >
+            <img src="images/series/edu-picnic-lunch.jpg" alt="야외예배 점심시간" loading="lazy" decoding="async" />
+            <div class="gallery-caption">야외예배 점심시간</div>
+          </a>
+        </div>
+        <div class="series-item series-item--wide series-item--service">
           <a
             href="images/series/1.jpg"
             data-lightbox="gallery"
@@ -1034,113 +1063,43 @@
     </section>
     <!-- end s-series -->
 
-    <!-- Social
-    ================================================== -->
-    <section class="s-social">
-      <div class="row social-content">
-        <div class="column">
-          <ul class="social-list">
-            <li class="social-list__item">
-              <a
-                href="https://youtube.com/channel/UCDaouPzxLvwSefpO3Cc82Og?si=CCJbCwV-l4S1bJ1q"
-                target="_blank"
-                title=""
-              >
-                <span
-                  class="social-list__icon social-list__icon--youtube"
-                ></span>
-                <span class="social-list__text">Youtube</span>
-              </a>
-            </li>
-            <li class="social-list__item">
-              <a
-                href="https://www.instagram.com/acheon_dong_church?igsh=MTI3YzFyMGkzZnVlYg%3D%3D&utm_source=qr"
-                target="_blank"
-                title=""
-              >
-                <span
-                  class="social-list__icon social-list__icon--instagram"
-                ></span>
-                <span class="social-list__text">Instagram</span>
-              </a>
-            </li>
-            <li class="social-list__item">
-              <a
-                href="https://cafe.naver.com/acheondongchurch"
-                target="_blank"
-                title=""
-              >
-                <span class="social-list__icon social-list__icon--naver"></span>
-                <span class="social-list__text">Naver Cafe</span>
-              </a>
-            </li>
-            <li class="social-list__item">
-              <a
-                href="mailto:acheondong3641@gmail.com"
-                target="_blank"
-                title=""
-              >
-                <span class="social-list__icon social-list__icon--email"></span>
-                <span class="social-list__text">Email</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <!-- end social-content -->
-    </section>
-    <!-- end s-social -->
 
     <!-- footer
     ================================================== -->
     <footer class="s-footer">
       <div class="row footer-top">
-        <div class="column large-4 medium-5 tab-full">
-          <div class="footer-logo">
-            <a class="site-footer-logo" href="index.html">
-              <img src="images/logo.png" alt="Homepage" />
+        <div class="column">
+          <div class="foot-head">
+            <a class="foot-logo" href="index.html">
+              <img src="images/logo.png" alt="아천동교회" />
             </a>
+            <nav aria-label="하단 메뉴">
+              <ul class="foot-menu">
+                <li><a href="index.html">처음으로</a></li>
+                <li><a href="greeting.html">교회소개</a></li>
+                <li><a href="worship.html">예배안내</a></li>
+                <li><a href="about.html">오시는길</a></li>
+              </ul>
+            </nav>
           </div>
-          <!-- footer-logo -->
-          <p class="auto-break">
+          <p class="foot-text">
             이곳까지 함께해주셔서 감사합니다.<br />
             아천동교회는 언제나 열린 마음으로 누구든 하나님의 사랑 안에서 평안
-            얻기를 소망합니다. 작은 만남이 큰 위로가 되고, 작은 발걸음이 새로운
-            믿음의 길이 되기를 바랍니다. 언제나 여러분을 위해 기도하며
-            기다립니다.
+            얻기를 소망합니다.
+            <br class="foot-br" />작은 만남이 큰 위로가 되고, 작은 발걸음이
+            새로운 믿음의 길이 되기를 바랍니다.
+            <br class="foot-br" />언제나 여러분을 위해 기도하며 기다립니다.
           </p>
-        </div>
-        <div class="column large-half tab-full">
-          <div class="row">
-            <div class="column large-7 medium-full">
-              <h4 class="h6">오시는 길</h4>
-              <p>
-                아천동교회 <br />
-                경기도 구리시 아치울길 22번길 23-9 <br />
-                (아천동 364-1)<br />
-                T. 031-563-5903
-              </p>
-
-              <p>
-                <a
-                  href="https://naver.me/FN7VN2Qv"
-                  target="_blank"
-                  class="btn btn--footer"
-                  >지도 확인하기</a
-                >
-              </p>
-            </div>
-            <div class="column large-5 medium-full">
-              <h4 class="h6">Quick Links</h4>
-              <ul class="footer-list">
-                <li><a href="index.html">홈</a></li>
-                <li><a href="about.html">교회 소개</a></li>
-                <li><a href="departments.html">부서 소개</a></li>
-                <li><a href="worship.html">예배 안내</a></li>
-                <li><a href="events.html">교회 일정</a></li>
-              </ul>
-            </div>
-          </div>
+          <address class="foot-addr">
+            <span>경기도 구리시 아치울길 22번길 23-9 (아천동 364-1)</span>
+            <span>전화 : <a href="tel:031-563-5903">031-563-5903</a></span>
+            <span
+              >이메일 :
+              <a href="mailto:acheondong3641@gmail.com"
+                >acheondong3641@gmail.com</a
+              ></span
+            >
+          </address>
         </div>
       </div>
       <!-- end footer-top -->
@@ -1225,5 +1184,95 @@
       rightBtn.addEventListener("click", () => goTo(nearestIndex() + 1));
       leftBtn.addEventListener("click", () => goTo(nearestIndex() - 1));
     </script>
+    <script>
+      /* 첫 화면 사진 슬라이드 */
+      (function () {
+        const INTERVAL = 3500; // 자동으로 넘어가는 간격 (3500 = 3.5초)
+
+        const hero = document.querySelector(".s-hero--slider");
+        const slides = Array.from(hero.querySelectorAll(".hero-slide"));
+        const dotsBox = hero.querySelector(".hero-dots");
+        const pauseBtn = hero.querySelector(".hero-pause");
+        let index = 0;
+        let timer = null;
+        let paused = false;
+
+        const dots = slides.map((_, i) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "hero-dot";
+          dot.setAttribute("aria-label", i + 1 + "번째 사진 보기");
+          dot.addEventListener("click", () => show(i));
+          dotsBox.appendChild(dot);
+          return dot;
+        });
+
+        function schedule() {
+          clearTimeout(timer);
+          if (!paused && !document.hidden) {
+            timer = setTimeout(() => show(index + 1), INTERVAL);
+          }
+        }
+
+        /* 사진을 바꾸고 시간을 처음부터 다시 셈 */
+        function show(i) {
+          index = (i + slides.length) % slides.length;
+          slides.forEach((el, n) => {
+            el.classList.toggle("is-active", n === index);
+            el.setAttribute("aria-hidden", String(n !== index));
+          });
+          dots.forEach((el, n) => {
+            el.classList.toggle("is-active", n === index);
+            if (n === index) el.setAttribute("aria-current", "true");
+            else el.removeAttribute("aria-current");
+          });
+          schedule();
+        }
+
+        hero
+          .querySelector(".hero-prev")
+          .addEventListener("click", () => show(index - 1));
+        hero
+          .querySelector(".hero-next")
+          .addEventListener("click", () => show(index + 1));
+
+        pauseBtn.addEventListener("click", () => {
+          paused = !paused;
+          pauseBtn.classList.toggle("is-paused", paused);
+          pauseBtn.setAttribute(
+            "aria-label",
+            paused ? "자동 넘김 시작" : "자동 넘김 멈추기",
+          );
+          schedule();
+        });
+
+        /* 휴대폰: 손가락으로 좌우로 밀기 */
+        let startX = 0;
+        let startY = 0;
+        hero.addEventListener(
+          "touchstart",
+          (e) => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+          },
+          { passive: true },
+        );
+        hero.addEventListener(
+          "touchend",
+          (e) => {
+            const dx = e.changedTouches[0].clientX - startX;
+            const dy = e.changedTouches[0].clientY - startY;
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+              show(index + (dx < 0 ? 1 : -1));
+            }
+          },
+          { passive: true },
+        );
+
+        document.addEventListener("visibilitychange", schedule);
+        show(0);
+      })();
+    </script>
+    <script src="js/poster-view.js?v=2"></script>
   </body>
 </html>
