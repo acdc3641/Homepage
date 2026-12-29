@@ -5919,3 +5919,46 @@ html.no-csstransitions .hero-content {
     line-height: 42px;
   }
 }
+
+/* 휴대폰 첫 화면: 사진을 줄여서 "모든 분을 환영합니다" 제목까지 한 화면에 */
+@media screen and (max-width: 600px) {
+  .s-hero--slider {
+    height: calc(100vh - 14rem);
+    height: calc(100svh - 14rem);
+    min-height: 44rem;
+  }
+
+  .s-hero--slider .hero-slides {
+    top: 86px;
+  }
+
+  .s-hero--slider .hero-slide--2 {
+    object-position: 45% center;
+  }
+
+  .s-hero--slider .hero-content {
+    align-items: flex-start;
+    padding-top: 86px;
+    padding-bottom: 0;
+  }
+
+  .s-hero--slider .hero-content__text {
+    top: 5vh;
+  }
+
+  .s-hero--slider .hero-controls {
+    bottom: 1.2rem;
+  }
+
+  .wel {
+    padding-top: 0;
+  }
+
+  .wel .wel-text h2 {
+    height: 14rem;
+    margin: 0;
+    font-size: 3.2rem;
+    line-height: 14rem;
+    white-space: nowrap;
+  }
+}
