@@ -5962,3 +5962,139 @@ html.no-csstransitions .hero-content {
     white-space: nowrap;
   }
 }
+
+/* 태블릿 세로: 로고와 메뉴가 겹치지 않게 */
+@media screen and (min-width: 801px) and (max-width: 1100px) {
+  .header-logo {
+    left: 4rem;
+  }
+
+  .header-logo::before {
+    display: none;
+  }
+
+  .header-logo img {
+    width: 226px;
+    height: auto;
+  }
+
+  .header-nav-wrap {
+    right: 2.4rem;
+  }
+
+  .header-nav {
+    font-size: 1.8rem;
+    letter-spacing: 0.12rem;
+    white-space: nowrap;
+  }
+
+  .header-nav li {
+    margin: 0 0.8rem;
+  }
+}
+
+/* 환영 글: PC와 태블릿에서 더 크게 */
+@media screen and (min-width: 601px) {
+  .wel-text {
+    max-width: 940px;
+  }
+
+  .wel .wel-text h2 {
+    margin-bottom: 3.2rem;
+    font-size: 5.2rem;
+  }
+
+  .wel .wel-text p {
+    margin-bottom: 2rem;
+    font-size: 2.2rem;
+  }
+
+  .wel-link {
+    font-size: 1.9rem;
+  }
+}
+
+@media screen and (min-width: 601px) and (max-width: 1100px) {
+  .wel .wel-text h2 {
+    font-size: 4.6rem;
+  }
+
+  .wel .wel-text p {
+    font-size: 2.3rem;
+  }
+
+  .wel-br {
+    display: none;
+  }
+}
+
+/* 교역자: 이름과 직분을 한 줄로 */
+.leader-title {
+  word-break: keep-all;
+}
+
+.leader-title strong {
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 769px) and (max-width: 1200px) {
+  .section.leaders {
+    padding-right: 48px;
+    padding-left: 48px;
+  }
+
+  .leader-row:not(.elder-row) {
+    gap: 24px;
+  }
+
+  .leader-row:not(.elder-row) .leader-card {
+    gap: 18px;
+  }
+
+  .leader-row:not(.elder-row) .leader-img {
+    flex: none;
+    width: 140px;
+  }
+
+  .leader-row:not(.elder-row) .leader-title {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .leader-row:not(.elder-row) .leader-title strong {
+    font-size: 22px;
+  }
+}
+
+/* 손가락으로 누르는 화면: 색이 먼저 바뀌지 않고 한 번에 이동 */
+@media (hover: none) {
+  .wel-link,
+  .home-btn,
+  .gallery-more,
+  .dept-list a,
+  .youtube-link {
+    touch-action: manipulation;
+  }
+
+  .wel-link:hover,
+  .wel-link:focus {
+    background-color: #ffd27a;
+  }
+
+  .home-btn:hover,
+  .home-btn:focus {
+    background-color: #173460;
+  }
+
+  .gallery-more:hover,
+  .gallery-more:focus {
+    color: #173460;
+  }
+
+  .dept-list a:hover img,
+  .dept-list a:focus img,
+  .youtube-link:hover img {
+    transform: none;
+    box-shadow: none;
+  }
+}
