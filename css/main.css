@@ -6098,3 +6098,28 @@ html.no-csstransitions .hero-content {
     box-shadow: none;
   }
 }
+
+/* 주일 대예배 1부, 2부 표시 */
+.wel-time b {
+  margin-right: 0.45em;
+  font-size: 0.56em;
+  font-weight: 700;
+}
+
+/* 휴대폰에서만 쓰는 줄 바꿈 */
+.wel-br-m {
+  display: none;
+}
+
+@media screen and (max-width: 600px) {
+  .wel-br-m {
+    display: inline;
+  }
+
+  .wel .wel-text p:first-of-type {
+    margin-right: -2rem;
+    margin-left: -2rem;
+    font-size: min(1.55rem, 3.9vw);
+    letter-spacing: -0.02em;
+  }
+}
